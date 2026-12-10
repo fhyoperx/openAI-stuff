@@ -292,6 +292,8 @@ function renderTrace(data) {
   if (data.verdict) {
     const ok = data.verdict.grounded;
     html += `<h4>Judge</h4><span class="badge ${ok ? "ok" : "bad"}">${ok ? "grounded" : "not grounded"} · ${data.verdict.score}/5</span> ${escapeHtml(data.verdict.feedback)}`;
+  } else {
+    html += '<h4>Judge</h4><span class="badge bad">not checked</span>';
   }
   if (data.trace && data.trace.length) {
     html += `<h4>Graph path</h4><div class="path">` + data.trace.map(t => `<code title="${escapeHtml(t.detail)}">${escapeHtml(t.node)}</code>`).join("") + "</div>";
